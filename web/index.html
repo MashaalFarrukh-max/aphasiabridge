@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>جسر الكلام | AphasiaBridge</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F2F6F7; --surface:#FFFFFF; --ink:#10303A; --muted:#4A6670;
+  --line:#B9CCD2; --primary:#0B6477; --primary-ink:#FFFFFF;
+  --approve:#1B7A48; --warn:#8A4B00; --warn-bg:#FFF1DC; --err:#A3262A;
+  --focus:#FFB000;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#0D1C21; --surface:#15292F; --ink:#EAF3F5; --muted:#A5BEC5; --line:#2F4B54;
+        --primary:#4FC3D9; --primary-ink:#06222A; --approve:#5FD08E; --warn:#FFC77A; --warn-bg:#3A2A10; --err:#FF8A8D;}
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:"Tajawal","Noto Naskh Arabic","Segoe UI",Tahoma,sans-serif;background:var(--bg);color:var(--ink);
+  font-size:20px;line-height:1.5;min-height:100vh}
+main{max-width:640px;margin:0 auto;padding:16px 16px 40px}
+header{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:8px 0 16px}
+h1{font-size:28px;font-weight:800;margin:0}
+.sub{color:var(--muted);font-size:16px}
+section[hidden]{display:none}
+button,textarea{font:inherit;color:inherit}
+button{cursor:pointer;min-height:64px;border-radius:14px;border:2px solid var(--line);background:var(--surface);padding:8px 16px}
+button:focus-visible,textarea:focus-visible{outline:4px solid var(--focus);outline-offset:2px}
+button:disabled{opacity:.45;cursor:not-allowed}
+
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
+.tab{min-height:64px;font-weight:700;font-size:18px}
+.tab[aria-selected="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.sym{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:96px;font-weight:700}
+.sym .e{font-size:36px;line-height:1.1}
+.sym[aria-pressed="true"]{background:var(--primary);color:var(--primary-ink);border-color:var(--primary)}
+
+.label{font-weight:700;margin:20px 0 8px}
+.tray{min-height:68px;display:flex;flex-wrap:wrap;gap:8px;padding:10px;border:2px dashed var(--line);border-radius:14px;background:var(--surface)}
+.tray .empty{color:var(--muted);align-self:center}
+.chip{min-height:48px;padding:4px 14px;border-radius:999px;background:var(--primary);color:var(--primary-ink);border-color:var(--primary);font-weight:700}
+textarea{width:100%;border:2px solid var(--line);border-radius:14px;padding:12px;background:var(--surface);resize:vertical}
+.row{display:flex;gap:10px;margin-top:14px}
+.row > *{flex:1}
+.cta{background:var(--primary);color:var(--primary-ink);border-color:var(--primary);font-weight:800;font-size:24px;min-height:72px}
+.ghost{background:transparent}
+
+.card{display:block;width:100%;text-align:right;font-size:24px;font-weight:700;padding:18px;margin-bottom:12px;border-color:var(--primary)}
+.big{display:block;width:100%;font-size:24px;font-weight:700;margin-bottom:12px;min-height:80px}
+.notice{padding:14px;border-radius:14px;background:var(--warn-bg);color:var(--warn);font-weight:500;margin-top:14px}
+.gate{border:3px solid var(--approve);border-radius:16px;padding:16px;background:var(--surface)}
+.gate textarea{font-size:26px;font-weight:700;min-height:130px;border-color:var(--approve)}
+.speak{background:var(--approve);color:var(--bg);border-color:var(--approve);font-weight:800;font-size:26px;min-height:80px}
+.status{text-align:center;padding:48px 0;font-size:24px;font-weight:700}
+.spin{width:44px;height:44px;border:5px solid var(--line);border-top-color:var(--primary);border-radius:50%;margin:0 auto 16px;animation:s 1s linear infinite}
+@keyframes s{to{transform:rotate(360deg)}}
+.err{color:var(--err)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (prefers-reduced-motion:reduce){.spin{animation:none}}
+@media (max-width: 600px) {
+  .tabs {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+  }
+
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+  }
+
+  .tab {
+    min-height: 64px;
+    font-size: 16px;
+  }
+
+  .sym {
+    min-height: 88px;
+  }
+}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>جسر الكلام</h1>
+    <span class="sub" id="modeTag"></span>
+  </header>
+
+  <div id="live" class="sr" aria-live="polite"></div>
+
+  <!-- INPUT -->
+  <section id="s-input" aria-label="اختيار الرموز">
+    <div class="tabs" role="tablist" id="tabs"></div>
+    <div class="grid" id="grid" role="tabpanel"></div>
+
+    <div class="label">اخترتَ:</div>
+    <div class="tray" id="tray" aria-label="الرموز المختارة"></div>
+
+    <label class="label" for="text" style="display:block">أو اكتب كلمات ناقصة:</label>
+    <textarea id="text" rows="2" placeholder="مثال: م.. ماء"></textarea>
+
+    <div class="row">
+      <button class="cta" id="btnSuggest">اقترح</button>
+      <button class="ghost" id="btnClear" style="flex:0 0 35%">مسح</button>
+    </div>
+  </section>
+
+  <!-- LOADING -->
+  <section id="s-loading" class="status" hidden>
+    <div class="spin" aria-hidden="true"></div>
+    <div>جارٍ التفكير…</div>
+  </section>
+
+  <!-- SUGGESTIONS -->
+  <section id="s-suggest" hidden aria-label="الاقتراحات">
+    <div class="label">اختر الجملة التي تقصدها:</div>
+    <div id="cards"></div>
+    <button class="big ghost" id="btnNone">لا شيء من هذه</button>
+  </section>
+
+  <!-- CLARIFY -->
+  <section id="s-clarify" hidden aria-label="توضيح">
+    <div class="label">لم أفهم تمامًا. ماذا تقصد؟</div>
+    <div id="clarifyBtns"></div>
+    <button class="big ghost" id="btnClarifyBack">رجوع</button>
+  </section>
+
+  <!-- APPROVED -->
+  <section id="s-approved" hidden aria-label="الجملة المعتمدة">
+    <div class="gate">
+      <div class="label" style="margin-top:0">عدّل الجملة إن أردت، ثم اضغط «انطق»</div>
+      <textarea id="approvedText" rows="3" aria-label="الجملة المعتمدة"></textarea>
+      <div class="row">
+        <button class="speak" id="btnSpeak">🔊 انطق</button>
+      </div>
+      <div class="notice" id="voiceNotice" hidden>لا يوجد صوت عربي على هذا الجهاز. ثبّت صوتًا عربيًا من إعدادات النظام.</div>
+    </div>
+    <div class="row">
+      <button class="ghost" id="btnBackSug">رجوع للاقتراحات</button>
+      <button class="ghost" id="btnNew">جملة جديدة</button>
+    </div>
+  </section>
+
+  <!-- ERROR -->
+  <section id="s-error" hidden>
+    <div class="status err" id="errMsg">تعذّر الاتصال بالخادم.</div>
+    <div class="row">
+      <button class="cta" id="btnRetry">أعد المحاولة</button>
+      <button class="ghost" id="btnErrBack">رجوع</button>
+    </div>
+  </section>
+</main>
+
+<script>
+/* ====== CONFIG: change here ====== */
+const API_URL = "https://kite-semantic-vindicate.ngrok-free.dev";
+const MOCK = new URLSearchParams(location.search).get("mock") === "1"; // open index.html?mock=1 to test offline
+const MAX_SYMBOLS = 5;
+const PROFILE = { politeness: "polite" };
+/* ================================= */
+
+const $ = id => document.getElementById(id);
+const S = { symbols: [], cats: [], cat: "needs", selected: [], context: "", suggestions: [], approvedText: "", last: "input" };
+const screens = ["input", "loading", "suggest", "clarify", "approved", "error"];
+
+function show(name){
+  screens.forEach(n => $("s-" + n).hidden = n !== name);
+  if (name !== "loading") S.last = name;
+  const first = $("s-" + name).querySelector("button, textarea");
+  if (first && name !== "input") first.focus({ preventScroll: false });
+}
+function say(msg){ $("live").textContent = ""; setTimeout(() => $("live").textContent = msg, 50); }
+
+/* ---------- symbols ---------- */
+async function loadSymbols(){
+  const r = await fetch("symbols.json");
+  const d = await r.json();
+  S.symbols = d.symbols; S.cats = d.categories; S.cat = d.categories[0].id;
+  renderTabs(); renderGrid(); renderTray();
+}
+function renderTabs(){
+  $("tabs").innerHTML = "";
+  S.cats.forEach(c => {
+    const b = document.createElement("button");
+    b.className = "tab"; b.role = "tab"; b.textContent = c.label;
+    b.setAttribute("aria-selected", c.id === S.cat);
+    b.onclick = () => { S.cat = c.id; renderTabs(); renderGrid(); };
+    $("tabs").appendChild(b);
+  });
+}
+function renderGrid(){
+  $("grid").innerHTML = "";
+  S.symbols.filter(s => s.cat === S.cat).slice(0, 9).forEach(s => {
+    const b = document.createElement("button");
+    b.className = "sym";
+    b.setAttribute("aria-label", s.ar);
+    b.setAttribute("aria-pressed", S.selected.includes(s.id));
+    b.innerHTML = `<span class="e" aria-hidden="true">${s.emoji}</span><span>${s.ar}</span>`;
+    b.onclick = () => toggle(s.id);
+    $("grid").appendChild(b);
+  });
+}
+function toggle(id){
+  const i = S.selected.indexOf(id);
+  if (i >= 0) S.selected.splice(i, 1);
+  else if (S.selected.length < MAX_SYMBOLS) S.selected.push(id);
+  else say("الحد الأقصى خمسة رموز");
+  renderGrid(); renderTray();
+}
+function renderTray(){
+  const t = $("tray"); t.innerHTML = "";
+  if (!S.selected.length){ t.innerHTML = '<span class="empty">لم تختر رموزًا بعد</span>'; return; }
+  S.selected.forEach(id => {
+    const s = S.symbols.find(x => x.id === id);
+    const b = document.createElement("button");
+    b.className = "chip";
+    b.setAttribute("aria-label", "إزالة " + s.ar);
+    b.textContent = s.emoji + " " + s.ar + " ✕";
+    b.onclick = () => toggle(id);
+    t.appendChild(b);
+  });
+}
+function clearAll(){
+  S.selected = []; S.context = ""; $("text").value = "";
+  renderGrid(); renderTray();
+}
+
+/* ---------- API ---------- */
+async function callSuggest(){
+  const body = { symbols: S.selected, text: $("text").value.trim(), context: S.context, profile: PROFILE };
+  if (!body.symbols.length && !body.text) { say("اختر رمزًا أو اكتب كلمة أولًا"); return; }
+  show("loading"); say("جارٍ التفكير");
+  try{
+    const data = MOCK ? await mockApi(body) : await realApi(body);
+    handle(data);
+  }catch(e){
+    console.error(e);
+    $("errMsg").textContent = e.name === "AbortError" ? "استغرق الرد وقتًا طويلًا. حاول مرة أخرى." : "تعذّر الاتصال بالخادم. تحقق من الإنترنت ثم أعد المحاولة.";
+    show("error");
+  }
+}
+async function realApi(body){
+  const ctl = new AbortController();
+  const timer = setTimeout(() => ctl.abort(), 25000);
+  try{
+    const r = await fetch(API_URL + "/suggest", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "ngrok-skip-browser-warning": "true" },
+      body: JSON.stringify(body),
+      signal: ctl.signal
+    });
+    if (!r.ok) throw new Error("HTTP " + r.status);
+    return await r.json();
+  } finally { clearTimeout(timer); }
+}
+function handle(d){
+  if (d.status === "ok" && Array.isArray(d.suggestions) && d.suggestions.length){
+    S.suggestions = d.suggestions.slice(0, 3);
+    renderCards(); show("suggest"); say("ظهرت " + S.suggestions.length + " اقتراحات");
+  } else if (d.status === "unclear" && Array.isArray(d.options) && d.options.length){
+    renderClarify(d.options.slice(0, 2)); show("clarify"); say("أحتاج توضيحًا");
+  } else {
+    $("errMsg").textContent = "لم أستطع فهم الرد. حاول مرة أخرى."; show("error");
+  }
+}
+
+/* ---------- suggestions / clarify ---------- */
+function renderCards(){
+  $("cards").innerHTML = "";
+  S.suggestions.forEach(t => {
+    const b = document.createElement("button");
+    b.className = "card"; b.textContent = t;
+    b.onclick = () => approve(t);
+    $("cards").appendChild(b);
+  });
+}
+function renderClarify(opts){
+  $("clarifyBtns").innerHTML = "";
+  opts.forEach(o => {
+    const b = document.createElement("button");
+    b.className = "big"; b.style.borderColor = "var(--primary)"; b.textContent = o.label;
+    b.onclick = () => { S.context = o.context; callSuggest(); };
+    $("clarifyBtns").appendChild(b);
+  });
+}
+
+/* ---------- approve + speak (speech ONLY from the Speak click) ---------- */
+function approve(text){
+  S.approvedText = text; $("approvedText").value = text;
+  checkVoice(); show("approved");
+}
+let arVoice = null;
+function pickVoice(){
+  const v = speechSynthesis.getVoices();
+  arVoice = v.find(x => x.lang === "ar-SA") || v.find(x => x.lang && x.lang.toLowerCase().startsWith("ar")) || null;
+  return arVoice;
+}
+function checkVoice(){ $("voiceNotice").hidden = !!pickVoice() || speechSynthesis.getVoices().length === 0; }
+if ("speechSynthesis" in window) speechSynthesis.onvoiceschanged = checkVoice;
+
+$("btnSpeak").onclick = () => {
+  const text = $("approvedText").value.trim();
+  if (!text) return;
+  if (!("speechSynthesis" in window)) { say("الجهاز لا يدعم النطق"); return; }
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = "ar-SA"; u.rate = 0.9;
+  const v = pickVoice(); if (v) u.voice = v;
+  speechSynthesis.speak(u);
+};
+
+/* ---------- buttons ---------- */
+$("btnSuggest").onclick = () => { S.context = ""; callSuggest(); };
+$("btnClear").onclick = clearAll;
+$("btnNone").onclick = () => show("input");
+$("btnClarifyBack").onclick = () => { S.context = ""; show("input"); };
+$("btnBackSug").onclick = () => show("suggest");
+$("btnNew").onclick = () => { clearAll(); show("input"); };
+$("btnRetry").onclick = callSuggest;
+$("btnErrBack").onclick = () => show("input");
+
+/* ---------- mock mode (offline backup for demo) ---------- */
+async function mockApi(b){
+  await new Promise(r => setTimeout(r, 800));
+  const k = b.symbols.slice().sort().join("+");
+  if (b.context === "pain") return { status: "ok", suggestions: ["أشعر بألم في رأسي", "رأسي يؤلمني، أحتاج دواء", "أريد أن أرى الطبيب"] };
+  if (b.context === "help") return { status: "ok", suggestions: ["أحتاج مساعدة من فضلك", "هل يمكنك مساعدتي؟"] };
+  if (k === "please+water") return { status: "ok", suggestions: ["أريد كوب ماء من فضلك", "هل يمكنني الحصول على ماء؟", "أنا عطشان، ماء من فضلك"] };
+  if (k === "head+pain") return { status: "ok", suggestions: ["أشعر بألم في رأسي", "رأسي يؤلمني كثيرًا", "عندي صداع، أحتاج دواء"] };
+  return { status: "unclear", options: [{ label: "أشعر بألم", context: "pain" }, { label: "أحتاج مساعدة", context: "help" }] };
+}
+
+$("modeTag").textContent = MOCK ? "وضع تجريبي" : "";
+loadSymbols().catch(() => { $("grid").innerHTML = '<div class="notice">تعذّر تحميل symbols.json. افتح الصفحة عبر Live Server.</div>'; });
+</script>
+</body>
+</html>

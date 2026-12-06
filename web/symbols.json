@@ -1,0 +1,37 @@
+{
+  "categories": [
+    { "id": "needs", "label": "احتياجات" },
+    { "id": "body", "label": "الجسم" },
+    { "id": "feelings", "label": "مشاعر" },
+    { "id": "people", "label": "أشخاص" }
+  ],
+  "symbols": [
+    { "id": "water", "emoji": "💧", "ar": "ماء", "cat": "needs" },
+    { "id": "food", "emoji": "🍽️", "ar": "طعام", "cat": "needs" },
+    { "id": "bathroom", "emoji": "🚻", "ar": "حمّام", "cat": "needs" },
+    { "id": "medicine", "emoji": "💊", "ar": "دواء", "cat": "needs" },
+    { "id": "sleep", "emoji": "🛏️", "ar": "نوم", "cat": "needs" },
+    { "id": "help", "emoji": "🆘", "ar": "مساعدة", "cat": "needs" },
+
+    { "id": "head", "emoji": "🤕", "ar": "رأس", "cat": "body" },
+    { "id": "chest", "emoji": "❤️", "ar": "صدر", "cat": "body" },
+    { "id": "stomach", "emoji": "🤢", "ar": "معدة", "cat": "body" },
+    { "id": "hand", "emoji": "✋", "ar": "يد", "cat": "body" },
+    { "id": "leg", "emoji": "🦵", "ar": "رجل", "cat": "body" },
+    { "id": "eye", "emoji": "👁️", "ar": "عين", "cat": "body" },
+
+    { "id": "pain", "emoji": "😣", "ar": "ألم", "cat": "feelings" },
+    { "id": "tired", "emoji": "😴", "ar": "تعب", "cat": "feelings" },
+    { "id": "cold", "emoji": "🥶", "ar": "برد", "cat": "feelings" },
+    { "id": "hot", "emoji": "🥵", "ar": "حرّ", "cat": "feelings" },
+    { "id": "sad", "emoji": "😢", "ar": "حزين", "cat": "feelings" },
+    { "id": "please", "emoji": "🙏", "ar": "من فضلك", "cat": "feelings" },
+
+    { "id": "family", "emoji": "👨‍👩‍👧", "ar": "عائلة", "cat": "people" },
+    { "id": "doctor", "emoji": "🧑‍⚕️", "ar": "طبيب", "cat": "people" },
+    { "id": "son", "emoji": "👦", "ar": "ابني", "cat": "people" },
+    { "id": "daughter", "emoji": "👧", "ar": "ابنتي", "cat": "people" },
+    { "id": "spouse", "emoji": "💑", "ar": "زوج / زوجة", "cat": "people" },
+    { "id": "call", "emoji": "📞", "ar": "اتصال", "cat": "people" }
+  ]
+}
