@@ -1,0 +1,6 @@
+.git
+__pycache__
+*.csv
+*.ipynb
+tests
+.env
