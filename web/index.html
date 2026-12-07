@@ -1,340 +1,2405 @@
 <!DOCTYPE html>
-<html dir="rtl" lang="ar">
+<html lang="ar" dir="rtl">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>جسر الكلام | AphasiaBridge</title>
-<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AphasiaBridge | جسر الكلام</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
 <style>
 :root{
-  --bg:#F2F6F7; --surface:#FFFFFF; --ink:#10303A; --muted:#4A6670;
-  --line:#B9CCD2; --primary:#0B6477; --primary-ink:#FFFFFF;
-  --approve:#1B7A48; --warn:#8A4B00; --warn-bg:#FFF1DC; --err:#A3262A;
-  --focus:#FFB000;
+ --bg:#0d2025;
+ --panel:#142d33;
+ --panel2:#1b3940;
+ --text:#f4f7f5;
+ --muted:#b5c7c8;
+ --accent:#f1c77b;
+ --green:#3caa78;
+ --red:#d75b59;
+ --border:#35545a;
+ --radius:18px;
 }
-@media (prefers-color-scheme:dark){
-  :root{--bg:#0D1C21; --surface:#15292F; --ink:#EAF3F5; --muted:#A5BEC5; --line:#2F4B54;
-        --primary:#4FC3D9; --primary-ink:#06222A; --approve:#5FD08E; --warn:#FFC77A; --warn-bg:#3A2A10; --err:#FF8A8D;}
-}
+
 *{box-sizing:border-box}
-html,body{margin:0}
-body{font-family:"Tajawal","Noto Naskh Arabic","Segoe UI",Tahoma,sans-serif;background:var(--bg);color:var(--ink);
-  font-size:20px;line-height:1.5;min-height:100vh}
-main{max-width:640px;margin:0 auto;padding:16px 16px 40px}
-header{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:8px 0 16px}
-h1{font-size:28px;font-weight:800;margin:0}
-.sub{color:var(--muted);font-size:16px}
-section[hidden]{display:none}
-button,textarea{font:inherit;color:inherit}
-button{cursor:pointer;min-height:64px;border-radius:14px;border:2px solid var(--line);background:var(--surface);padding:8px 16px}
-button:focus-visible,textarea:focus-visible{outline:4px solid var(--focus);outline-offset:2px}
-button:disabled{opacity:.45;cursor:not-allowed}
 
-.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
-.tab{min-height:64px;font-weight:700;font-size:18px}
-.tab[aria-selected="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.sym{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:96px;font-weight:700}
-.sym .e{font-size:36px;line-height:1.1}
-.sym[aria-pressed="true"]{background:var(--primary);color:var(--primary-ink);border-color:var(--primary)}
+body{
+ margin:0;
+ background:var(--bg);
+ color:var(--text);
+ font-family:'Tajawal',sans-serif;
+ font-size:17px;
+}
 
-.label{font-weight:700;margin:20px 0 8px}
-.tray{min-height:68px;display:flex;flex-wrap:wrap;gap:8px;padding:10px;border:2px dashed var(--line);border-radius:14px;background:var(--surface)}
-.tray .empty{color:var(--muted);align-self:center}
-.chip{min-height:48px;padding:4px 14px;border-radius:999px;background:var(--primary);color:var(--primary-ink);border-color:var(--primary);font-weight:700}
-textarea{width:100%;border:2px solid var(--line);border-radius:14px;padding:12px;background:var(--surface);resize:vertical}
-.row{display:flex;gap:10px;margin-top:14px}
-.row > *{flex:1}
-.cta{background:var(--primary);color:var(--primary-ink);border-color:var(--primary);font-weight:800;font-size:24px;min-height:72px}
-.ghost{background:transparent}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
 
-.card{display:block;width:100%;text-align:right;font-size:24px;font-weight:700;padding:18px;margin-bottom:12px;border-color:var(--primary)}
-.big{display:block;width:100%;font-size:24px;font-weight:700;margin-bottom:12px;min-height:80px}
-.notice{padding:14px;border-radius:14px;background:var(--warn-bg);color:var(--warn);font-weight:500;margin-top:14px}
-.gate{border:3px solid var(--approve);border-radius:16px;padding:16px;background:var(--surface)}
-.gate textarea{font-size:26px;font-weight:700;min-height:130px;border-color:var(--approve)}
-.speak{background:var(--approve);color:var(--bg);border-color:var(--approve);font-weight:800;font-size:26px;min-height:80px}
-.status{text-align:center;padding:48px 0;font-size:24px;font-weight:700}
-.spin{width:44px;height:44px;border:5px solid var(--line);border-top-color:var(--primary);border-radius:50%;margin:0 auto 16px;animation:s 1s linear infinite}
-@keyframes s{to{transform:rotate(360deg)}}
-.err{color:var(--err)}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-@media (prefers-reduced-motion:reduce){.spin{animation:none}}
-@media (max-width: 600px) {
-  .tabs {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 8px;
-  }
+button:focus-visible,input:focus-visible,
+textarea:focus-visible,select:focus-visible{
+ outline:3px solid var(--accent);
+ outline-offset:3px;
+}
 
-  .grid {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 8px;
-  }
+header{
+ text-align:center;
+ padding:22px 15px 10px;
+}
 
-  .tab {
-    min-height: 64px;
-    font-size: 16px;
-  }
+header h1{
+ margin:0;
+ font-size:34px;
+ color:var(--accent);
+}
 
-  .sym {
-    min-height: 88px;
-  }
+header p{
+ margin:6px 0;
+ color:var(--muted);
+}
+
+.container{
+ max-width:1100px;
+ margin:auto;
+ padding:14px;
+}
+
+.panel{
+ background:var(--panel);
+ border:1px solid var(--border);
+ border-radius:var(--radius);
+ padding:19px;
+ margin-bottom:16px;
+}
+
+h2{font-size:23px;margin:0 0 14px}
+h3{margin:0 0 10px}
+.small{color:var(--muted);font-size:14px}
+.muted{color:var(--muted)}
+
+.nav{
+ display:flex;
+ gap:8px;
+ flex-wrap:wrap;
+ justify-content:center;
+ margin:12px auto 18px;
+}
+
+.nav button,.tab,.secondary{
+ min-height:46px;
+ padding:10px 15px;
+ background:var(--panel2);
+ color:white;
+ border:1px solid var(--border);
+ border-radius:12px;
+ font-weight:700;
+}
+
+.nav button.active,.tab.active{
+ background:var(--accent);
+ color:#18292b;
+ border-color:var(--accent);
+}
+
+.page{display:none}
+.page.active{display:block}
+
+.hero{
+ display:grid;
+ grid-template-columns:1.5fr 1fr;
+ gap:14px;
+}
+
+.hero-card{
+ background:linear-gradient(135deg,#1d4247,#142d33);
+ border:1px solid var(--border);
+ border-radius:17px;
+ padding:20px;
+}
+
+.hero-card h2{color:var(--accent)}
+
+.stats{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:9px;
+}
+
+.stat{
+ background:var(--panel2);
+ border-radius:14px;
+ padding:14px;
+ text-align:center;
+}
+
+.stat strong{
+ display:block;
+ font-size:27px;
+ color:var(--accent);
+}
+
+.quick-actions{
+ display:grid;
+ grid-template-columns:repeat(4,1fr);
+ gap:10px;
+}
+
+.quick-button{
+ min-height:88px;
+ background:var(--panel2);
+ color:white;
+ border:2px solid var(--accent);
+ border-radius:15px;
+ font-weight:700;
+}
+
+.quick-button span{
+ display:block;
+ font-size:27px;
+ margin-bottom:4px;
+}
+
+.language-settings{
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ gap:10px;
+ flex-wrap:wrap;
+}
+
+select,input{
+ background:var(--panel2);
+ color:white;
+ border:1px solid var(--border);
+ padding:11px;
+ border-radius:12px;
+ min-height:45px;
+}
+
+input::placeholder{color:#b5c7c8}
+
+.tabs{
+ display:flex;
+ gap:8px;
+ flex-wrap:wrap;
+ margin-bottom:14px;
+}
+
+.symbol-grid{
+ display:grid;
+ grid-template-columns:repeat(4,minmax(0,1fr));
+ gap:10px;
+}
+
+.symbol{
+ min-height:108px;
+ background:var(--panel2);
+ color:white;
+ border:2px solid var(--border);
+ border-radius:15px;
+ padding:10px 5px;
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ justify-content:center;
+ gap:4px;
+}
+
+.symbol.selected{
+ border:3px solid var(--accent);
+ background:#29474a;
+}
+
+.emoji{font-size:31px}
+.arabic{font-size:18px;font-weight:700}
+.english{color:var(--muted);font-size:13px}
+
+.tray{
+ display:flex;
+ flex-wrap:wrap;
+ gap:8px;
+ min-height:45px;
+}
+
+.chip{
+ background:#29474a;
+ border:1px solid var(--accent);
+ color:white;
+ padding:8px 11px;
+ border-radius:30px;
+ display:flex;
+ gap:8px;
+ align-items:center;
+}
+
+.chip button{
+ color:white;
+ border:0;
+ background:transparent;
+ font-weight:bold;
+ font-size:18px;
+}
+
+textarea{
+ width:100%;
+ background:#f7faf9;
+ color:#17272a;
+ border:2px solid var(--border);
+ border-radius:14px;
+ padding:14px;
+ min-height:88px;
+ resize:vertical;
+ font-size:18px;
+}
+
+.primary{
+ width:100%;
+ min-height:58px;
+ background:var(--accent);
+ color:#18292b;
+ border:0;
+ border-radius:14px;
+ font-size:20px;
+ font-weight:800;
+ margin-top:12px;
+}
+
+.secondary{min-height:48px}
+.success{background:var(--green);color:white;border:0}
+.danger{background:var(--red);color:white;border:0}
+
+.suggestion,.exercise-card{
+ background:var(--panel2);
+ border:2px solid var(--border);
+ border-radius:15px;
+ padding:16px;
+ margin:11px 0;
+}
+
+.suggestion p{
+ font-size:22px;
+ line-height:1.7;
+ margin:0 0 10px;
+}
+
+.actions{
+ display:flex;
+ gap:8px;
+ flex-wrap:wrap;
+}
+
+.actions button{
+ flex:1;
+ min-width:105px;
+}
+
+.hidden{display:none!important}
+
+.status{
+ text-align:center;
+ color:var(--muted);
+ padding:10px;
+}
+
+.error{
+ color:#ffaaa5;
+ text-align:center;
+ padding:10px;
+}
+
+.phrase-item{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:8px;
+ background:var(--panel2);
+ border-radius:12px;
+ padding:11px;
+ margin:8px 0;
+}
+
+.phrase-item span{
+ flex:1;
+ overflow-wrap:anywhere;
+}
+
+.exercise-grid{
+ display:grid;
+ grid-template-columns:repeat(2,1fr);
+ gap:12px;
+}
+
+.exercise-launch{
+ background:var(--panel2);
+ border:1px solid var(--border);
+ border-radius:15px;
+ padding:18px;
+ text-align:right;
+ color:white;
+ min-height:120px;
+}
+
+.exercise-launch .big{
+ font-size:30px;
+ display:block;
+ margin-bottom:6px;
+}
+
+.answer-options{
+ display:grid;
+ grid-template-columns:repeat(2,1fr);
+ gap:9px;
+ margin-top:12px;
+}
+
+.answer-options button{min-height:58px}
+
+.feedback{
+ padding:12px;
+ border-radius:12px;
+ margin-top:12px;
+ background:#29474a;
+}
+
+.emergency-open{
+ position:fixed;
+ bottom:14px;
+ left:14px;
+ z-index:50;
+ background:#bd302e;
+ color:white;
+ border:2px solid white;
+ border-radius:14px;
+ padding:13px 18px;
+ min-height:56px;
+ font-weight:800;
+}
+
+.emergency-panel{
+ position:fixed;
+ inset:0;
+ z-index:100;
+ overflow-y:auto;
+ background:#10252b;
+ padding:22px;
+}
+
+.emergency-options{
+ display:grid;
+ grid-template-columns:repeat(2,1fr);
+ gap:10px;
+}
+
+.emergency-option{
+ min-height:78px;
+ border-radius:14px;
+ border:2px solid #ef8882;
+ background:#542f35;
+ color:white;
+ font-weight:700;
+ font-size:17px;
+}
+
+footer{
+ text-align:center;
+ color:var(--muted);
+ padding:20px;
+}
+
+@media(max-width:680px){
+ .hero{grid-template-columns:1fr}
+ .symbol-grid{grid-template-columns:repeat(3,1fr)}
+ .quick-actions{grid-template-columns:repeat(2,1fr)}
+ .stats{grid-template-columns:repeat(3,1fr)}
+}
+
+@media(max-width:420px){
+ .symbol-grid{grid-template-columns:repeat(2,1fr)}
+ .exercise-grid,.answer-options,.emergency-options{
+  grid-template-columns:1fr;
+ }
+ .panel{padding:14px}
 }
 </style>
 </head>
+
 <body>
-<main>
-  <header>
-    <h1>جسر الكلام</h1>
-    <span class="sub" id="modeTag"></span>
-  </header>
 
-  <div id="live" class="sr" aria-live="polite"></div>
+<header>
+ <h1>جسر الكلام</h1>
+ <p>AphasiaBridge — Communication & Language Practice</p>
+ <p>Express thoughts through symbols, messages and speech</p>
+</header>
 
-  <!-- INPUT -->
-  <section id="s-input" aria-label="اختيار الرموز">
-    <div class="tabs" role="tablist" id="tabs"></div>
-    <div class="grid" id="grid" role="tabpanel"></div>
+<nav class="nav" aria-label="Main navigation">
+ <button class="active" data-page="home">🏠 Dashboard</button>
+ <button data-page="communicate">💬 Communication</button>
+ <button data-page="therapy">🧠 Therapy practice</button>
+ <button data-page="vocabulary">📚 My vocabulary</button>
+ <button data-page="progress">📈 Progress</button>
+</nav>
 
-    <div class="label">اخترتَ:</div>
-    <div class="tray" id="tray" aria-label="الرموز المختارة"></div>
+<main class="container">
 
-    <label class="label" for="text" style="display:block">أو اكتب كلمات ناقصة:</label>
-    <textarea id="text" rows="2" placeholder="مثال: م.. ماء"></textarea>
+<!-- DASHBOARD -->
 
-    <div class="row">
-      <button class="cta" id="btnSuggest">اقترح</button>
-      <button class="ghost" id="btnClear" style="flex:0 0 35%">مسح</button>
+<section class="page active" id="page-home">
+
+ <div class="hero">
+
+  <div class="hero-card">
+   <h2>Welcome to AphasiaBridge</h2>
+   <p>Choose a tool to communicate or practise language skills at a comfortable pace.</p>
+
+   <div class="actions">
+    <button class="primary" style="width:auto;padding:0 22px" data-go="communicate">
+     Open communication board
+    </button>
+
+    <button class="secondary" data-go="therapy">
+     Start practice
+    </button>
+   </div>
+  </div>
+
+  <div class="hero-card">
+   <h3>Today's activity</h3>
+
+   <div class="stats">
+    <div class="stat">
+     <strong id="homeAttempts">0</strong>
+     <span class="small">Attempts</span>
     </div>
-  </section>
 
-  <!-- LOADING -->
-  <section id="s-loading" class="status" hidden>
-    <div class="spin" aria-hidden="true"></div>
-    <div>جارٍ التفكير…</div>
-  </section>
-
-  <!-- SUGGESTIONS -->
-  <section id="s-suggest" hidden aria-label="الاقتراحات">
-    <div class="label">اختر الجملة التي تقصدها:</div>
-    <div id="cards"></div>
-    <button class="big ghost" id="btnNone">لا شيء من هذه</button>
-  </section>
-
-  <!-- CLARIFY -->
-  <section id="s-clarify" hidden aria-label="توضيح">
-    <div class="label">لم أفهم تمامًا. ماذا تقصد؟</div>
-    <div id="clarifyBtns"></div>
-    <button class="big ghost" id="btnClarifyBack">رجوع</button>
-  </section>
-
-  <!-- APPROVED -->
-  <section id="s-approved" hidden aria-label="الجملة المعتمدة">
-    <div class="gate">
-      <div class="label" style="margin-top:0">عدّل الجملة إن أردت، ثم اضغط «انطق»</div>
-      <textarea id="approvedText" rows="3" aria-label="الجملة المعتمدة"></textarea>
-      <div class="row">
-        <button class="speak" id="btnSpeak">🔊 انطق</button>
-      </div>
-      <div class="notice" id="voiceNotice" hidden>لا يوجد صوت عربي على هذا الجهاز. ثبّت صوتًا عربيًا من إعدادات النظام.</div>
+    <div class="stat">
+     <strong id="homeCorrect">0</strong>
+     <span class="small">Correct</span>
     </div>
-    <div class="row">
-      <button class="ghost" id="btnBackSug">رجوع للاقتراحات</button>
-      <button class="ghost" id="btnNew">جملة جديدة</button>
-    </div>
-  </section>
 
-  <!-- ERROR -->
-  <section id="s-error" hidden>
-    <div class="status err" id="errMsg">تعذّر الاتصال بالخادم.</div>
-    <div class="row">
-      <button class="cta" id="btnRetry">أعد المحاولة</button>
-      <button class="ghost" id="btnErrBack">رجوع</button>
+    <div class="stat">
+     <strong id="homeRate">0%</strong>
+     <span class="small">Accuracy</span>
     </div>
-  </section>
+   </div>
+  </div>
+
+ </div>
+
+ <section class="panel">
+  <h2>Quick communication</h2>
+
+  <div class="quick-actions">
+   <button class="quick-button" data-quick="water">
+    <span>💧</span>ماء<br>Water
+   </button>
+
+   <button class="quick-button" data-quick="bathroom">
+    <span>🚻</span>حمّام<br>Bathroom
+   </button>
+
+   <button class="quick-button" data-quick="pain">
+    <span>😣</span>ألم<br>Pain
+   </button>
+
+   <button class="quick-button" data-quick="help">
+    <span>🆘</span>مساعدة<br>Help
+   </button>
+  </div>
+ </section>
+
+ <section class="panel">
+  <h2>Voice settings | إعدادات الصوت</h2>
+
+  <div class="language-settings">
+   <label for="voiceLanguage">Language:</label>
+
+   <select id="voiceLanguage">
+    <option value="ar-SA">العربية — Arabic</option>
+    <option value="en-US">English — US</option>
+    <option value="en-GB">English — UK</option>
+   </select>
+
+   <label for="voiceSelect">Voice:</label>
+   <select id="voiceSelect">
+    <option value="">Default voice</option>
+   </select>
+  </div>
+
+  <p class="small" style="text-align:center">
+   Available voices depend on the browser and device.
+  </p>
+ </section>
+
+</section>
+
+
+<!-- COMMUNICATION BOARD -->
+
+<section class="page" id="page-communicate">
+
+ <section class="panel">
+  <h2>Picture communication board | لوحة التواصل</h2>
+
+  <p class="small">
+   Choose up to six symbols. Search in Arabic or English, or select a category.
+  </p>
+
+  <input
+   id="symbolSearch"
+   type="search"
+   placeholder="Search symbols / ابحث عن رمز"
+   style="width:100%;margin-bottom:12px"
+  >
+
+  <div class="tabs" id="categoryTabs"></div>
+
+  <div class="symbol-grid" id="symbolGrid"></div>
+
+  <p class="status" id="symbolLoadStatus"></p>
+ </section>
+
+ <section class="panel">
+  <h2>Selected symbols | الرموز المختارة</h2>
+
+  <div class="tray" id="selectedTray">
+   <span class="small">No symbols selected yet.</span>
+  </div>
+
+  <p class="small" id="selectionCount">0 / 6 selected</p>
+
+  <button class="secondary" id="clearSelection">
+   Clear selection | مسح
+  </button>
+ </section>
+
+ <section class="panel">
+  <h2>Write something (optional) | اكتب شيئًا</h2>
+
+  <textarea
+   id="userText"
+   placeholder="Type a word or a short message..."
+   dir="auto"
+  ></textarea>
+
+  <button class="primary" id="suggestButton">
+   ✨ Suggest a sentence | اقترح جملة
+  </button>
+
+  <p class="status" id="status"></p>
+  <p class="error" id="error"></p>
+  <p class="small" id="connectionMode"></p>
+ </section>
+
+ <section class="panel hidden" id="clarifyPanel">
+  <h2>Let's understand you better | لنفهم قصدك</h2>
+
+  <p class="small">
+   Choose the option that best describes what you mean.
+  </p>
+
+  <div id="clarifyOptions"></div>
+
+  <button class="secondary" id="backFromClarify">Back</button>
+ </section>
+
+ <section class="panel hidden" id="resultsPanel">
+  <h2>Suggested messages | الجمل المقترحة</h2>
+  <div id="suggestions"></div>
+ </section>
+
+ <section class="panel hidden" id="approvedPanel">
+  <h2>Review your message | راجع رسالتك</h2>
+
+  <p class="small">
+   Check and edit the sentence before speaking.
+  </p>
+
+  <textarea id="approvedText" dir="auto"></textarea>
+
+  <button class="primary success" id="speakButton">
+   🔊 Speak | انطق
+  </button>
+
+  <button class="secondary" id="saveFavorite" style="margin-top:8px">
+   ⭐ Save to favourites
+  </button>
+
+  <button class="secondary" id="backToResults" style="margin-top:8px">
+   Back to suggestions
+  </button>
+ </section>
+
+ <section class="panel">
+  <h2>My phrasebook | عباراتي</h2>
+
+  <div class="tabs">
+   <button class="tab active" id="favoritesTab">⭐ Favourites</button>
+   <button class="tab" id="recentTab">🕘 Recent</button>
+  </div>
+
+  <div id="phraseList"></div>
+ </section>
+
+</section>
+
+
+<!-- THERAPY -->
+
+<section class="page" id="page-therapy">
+
+ <section class="panel">
+  <h2>Language practice | تمارين اللغة</h2>
+
+  <p class="small">
+   Short practice activities. These are educational exercises,
+   not a substitute for assessment or therapy from a qualified
+   speech-language professional.
+  </p>
+
+  <div class="exercise-grid">
+
+   <button class="exercise-launch" data-exercise="naming">
+    <span class="big">🖼️</span>
+    <strong>Picture naming</strong>
+    <br>
+    <span class="small">Name the object shown.</span>
+   </button>
+
+   <button class="exercise-launch" data-exercise="matching">
+    <span class="big">🔗</span>
+    <strong>Word matching</strong>
+    <br>
+    <span class="small">Match a word with its meaning.</span>
+   </button>
+
+   <button class="exercise-launch" data-exercise="completion">
+    <span class="big">✍️</span>
+    <strong>Sentence completion</strong>
+    <br>
+    <span class="small">Choose the missing word.</span>
+   </button>
+
+   <button class="exercise-launch" data-exercise="personal">
+    <span class="big">🌱</span>
+    <strong>Personalized practice</strong>
+    <br>
+    <span class="small">Practise words saved in your vocabulary.</span>
+   </button>
+
+  </div>
+ </section>
+
+ <section class="panel hidden" id="exercisePanel">
+
+  <div style="display:flex;justify-content:space-between;gap:10px;align-items:center">
+   <h2 id="exerciseTitle">Exercise</h2>
+   <button class="secondary" id="closeExercise">Close</button>
+  </div>
+
+  <div id="exerciseContent"></div>
+
+  <div id="exerciseFeedback" class="feedback hidden" aria-live="polite"></div>
+
+  <button class="primary hidden" id="nextExercise">Next question</button>
+
+ </section>
+
+</section>
+
+
+<!-- PERSONAL VOCABULARY -->
+
+<section class="page" id="page-vocabulary">
+
+ <section class="panel">
+  <h2>My personal vocabulary | مفرداتي</h2>
+
+  <p class="small">
+   Add useful words or short phrases. They are saved in this browser on this device.
+  </p>
+
+  <label for="customWord">Word or phrase</label>
+
+  <input
+   id="customWord"
+   placeholder="e.g. My glasses / نظارتي"
+   style="width:100%;margin:7px 0"
+  >
+
+  <label for="customEmoji">Symbol (optional)</label>
+
+  <input
+   id="customEmoji"
+   placeholder="e.g. 👓"
+   style="width:100%;margin:7px 0"
+  >
+
+  <button class="primary" id="addWord">
+   ＋ Add to my vocabulary
+  </button>
+
+  <div id="customWordList" style="margin-top:15px"></div>
+ </section>
+
+</section>
+
+
+<!-- PROGRESS -->
+
+<section class="page" id="page-progress">
+
+ <section class="panel">
+  <h2>Practice progress | تقدمي</h2>
+
+  <div class="stats">
+
+   <div class="stat">
+    <strong id="totalAttempts">0</strong>
+    <span class="small">Attempts</span>
+   </div>
+
+   <div class="stat">
+    <strong id="totalCorrect">0</strong>
+    <span class="small">Correct answers</span>
+   </div>
+
+   <div class="stat">
+    <strong id="totalRate">0%</strong>
+    <span class="small">Accuracy</span>
+   </div>
+
+  </div>
+
+  <p class="small" style="margin-top:14px">
+   Progress is stored locally in this browser. It is not a clinical outcome measure.
+  </p>
+
+  <button class="secondary danger" id="resetProgress">
+   Reset practice progress
+  </button>
+ </section>
+
+ <section class="panel">
+  <h2>Recent practice</h2>
+  <div id="progressHistory"></div>
+ </section>
+
+</section>
+
 </main>
 
+
+<!-- EMERGENCY PANEL -->
+
+<button class="emergency-open" id="openEmergency">
+ 🆘 Emergency Help
+</button>
+
+<section class="emergency-panel hidden" id="emergencyPanel">
+
+ <div style="display:flex;justify-content:space-between;align-items:center;gap:10px">
+  <h2>🆘 Emergency communication</h2>
+  <button class="secondary" id="closeEmergency">✕ Close</button>
+ </div>
+
+ <p>Choose a message to communicate what you need.</p>
+
+ <div class="emergency-options">
+
+  <button class="emergency-option" data-emergency="أحتاج إلى مساعدة الآن.">
+   🆘 أحتاج إلى مساعدة الآن<br>I need help now
+  </button>
+
+  <button class="emergency-option" data-emergency="أشعر بألم.">
+   😣 أشعر بألم<br>I am in pain
+  </button>
+
+  <button class="emergency-option" data-emergency="أحتاج إلى طبيب.">
+   🧑‍⚕️ أحتاج إلى طبيب<br>I need a doctor
+  </button>
+
+  <button class="emergency-option" data-emergency="لا أستطيع الكلام بسهولة.">
+   🗣️ لا أستطيع الكلام بسهولة<br>I have difficulty speaking
+  </button>
+
+  <button class="emergency-option" data-emergency="من فضلك اتصل بشخص أثق به.">
+   📞 اتصل بشخص أثق به<br>Please call someone I trust
+  </button>
+
+  <button class="emergency-option" data-emergency="أحتاج إلى الذهاب إلى المستشفى.">
+   🏥 أحتاج إلى المستشفى<br>I need to go to hospital
+  </button>
+
+ </div>
+
+ <h3 style="margin-top:18px">Selected message | الرسالة</h3>
+
+ <textarea id="emergencyText" dir="auto" rows="3"></textarea>
+
+ <button class="primary success" id="emergencySpeak">
+  🔊 Speak message | انطق الرسالة
+ </button>
+
+ <p class="small">
+  Speech happens only after pressing the button.
+  This panel does not contact emergency services.
+ </p>
+
+</section>
+
+<footer>
+ AphasiaBridge | Communication without barriers ❤️
+</footer>
+
+
 <script>
-/* ====== CONFIG: change here ====== */
+"use strict";
+
+
+/* =====================================
+   CONFIGURATION
+===================================== */
+
+/*
+ IMPORTANT:
+ Replace this URL with Member A's CURRENT ngrok URL.
+
+ Do not add /suggest at the end.
+*/
+
 const API_URL = "https://kite-semantic-vindicate.ngrok-free.dev";
-const MOCK = new URLSearchParams(location.search).get("mock") === "1"; // open index.html?mock=1 to test offline
-const MAX_SYMBOLS = 5;
-const PROFILE = { politeness: "polite" };
-/* ================================= */
+
+/*
+ MOCK MODE:
+ ?mock=1 means local demo responses.
+ Normal URL means real backend.
+*/
+
+const MOCK = new URLSearchParams(location.search).get("mock") === "1";
+
+const MAX_SELECTED = 6;
 
 const $ = id => document.getElementById(id);
-const S = { symbols: [], cats: [], cat: "needs", selected: [], context: "", suggestions: [], approvedText: "", last: "input" };
-const screens = ["input", "loading", "suggest", "clarify", "approved", "error"];
 
-function show(name){
-  screens.forEach(n => $("s-" + n).hidden = n !== name);
-  if (name !== "loading") S.last = name;
-  const first = $("s-" + name).querySelector("button, textarea");
-  if (first && name !== "input") first.focus({ preventScroll: false });
-}
-function say(msg){ $("live").textContent = ""; setTimeout(() => $("live").textContent = msg, 50); }
 
-/* ---------- symbols ---------- */
-async function loadSymbols(){
-  const r = await fetch("symbols.json");
-  const d = await r.json();
-  S.symbols = d.symbols; S.cats = d.categories; S.cat = d.categories[0].id;
-  renderTabs(); renderGrid(); renderTray();
-}
-function renderTabs(){
-  $("tabs").innerHTML = "";
-  S.cats.forEach(c => {
-    const b = document.createElement("button");
-    b.className = "tab"; b.role = "tab"; b.textContent = c.label;
-    b.setAttribute("aria-selected", c.id === S.cat);
-    b.onclick = () => { S.cat = c.id; renderTabs(); renderGrid(); };
-    $("tabs").appendChild(b);
-  });
-}
-function renderGrid(){
-  $("grid").innerHTML = "";
-  S.symbols.filter(s => s.cat === S.cat).slice(0, 9).forEach(s => {
-    const b = document.createElement("button");
-    b.className = "sym";
-    b.setAttribute("aria-label", s.ar);
-    b.setAttribute("aria-pressed", S.selected.includes(s.id));
-    b.innerHTML = `<span class="e" aria-hidden="true">${s.emoji}</span><span>${s.ar}</span>`;
-    b.onclick = () => toggle(s.id);
-    $("grid").appendChild(b);
-  });
-}
-function toggle(id){
-  const i = S.selected.indexOf(id);
-  if (i >= 0) S.selected.splice(i, 1);
-  else if (S.selected.length < MAX_SYMBOLS) S.selected.push(id);
-  else say("الحد الأقصى خمسة رموز");
-  renderGrid(); renderTray();
-}
-function renderTray(){
-  const t = $("tray"); t.innerHTML = "";
-  if (!S.selected.length){ t.innerHTML = '<span class="empty">لم تختر رموزًا بعد</span>'; return; }
-  S.selected.forEach(id => {
-    const s = S.symbols.find(x => x.id === id);
-    const b = document.createElement("button");
-    b.className = "chip";
-    b.setAttribute("aria-label", "إزالة " + s.ar);
-    b.textContent = s.emoji + " " + s.ar + " ✕";
-    b.onclick = () => toggle(id);
-    t.appendChild(b);
-  });
-}
-function clearAll(){
-  S.selected = []; S.context = ""; $("text").value = "";
-  renderGrid(); renderTray();
-}
+/* =====================================
+   SYMBOL LIBRARY
+===================================== */
 
-/* ---------- API ---------- */
-async function callSuggest(){
-  const body = { symbols: S.selected, text: $("text").value.trim(), context: S.context, profile: PROFILE };
-  if (!body.symbols.length && !body.text) { say("اختر رمزًا أو اكتب كلمة أولًا"); return; }
-  show("loading"); say("جارٍ التفكير");
-  try{
-    const data = MOCK ? await mockApi(body) : await realApi(body);
-    handle(data);
-  }catch(e){
-    console.error(e);
-    $("errMsg").textContent = e.name === "AbortError" ? "استغرق الرد وقتًا طويلًا. حاول مرة أخرى." : "تعذّر الاتصال بالخادم. تحقق من الإنترنت ثم أعد المحاولة.";
-    show("error");
-  }
-}
-async function realApi(body){
-  const ctl = new AbortController();
-  const timer = setTimeout(() => ctl.abort(), 25000);
-  try{
-    const r = await fetch(API_URL + "/suggest", {
-      method: "POST",
-      headers: { "Content-Type": "application/json", "ngrok-skip-browser-warning": "true" },
-      body: JSON.stringify(body),
-      signal: ctl.signal
-    });
-    if (!r.ok) throw new Error("HTTP " + r.status);
-    return await r.json();
-  } finally { clearTimeout(timer); }
-}
-function handle(d){
-  if (d.status === "ok" && Array.isArray(d.suggestions) && d.suggestions.length){
-    S.suggestions = d.suggestions.slice(0, 3);
-    renderCards(); show("suggest"); say("ظهرت " + S.suggestions.length + " اقتراحات");
-  } else if (d.status === "unclear" && Array.isArray(d.options) && d.options.length){
-    renderClarify(d.options.slice(0, 2)); show("clarify"); say("أحتاج توضيحًا");
-  } else {
-    $("errMsg").textContent = "لم أستطع فهم الرد. حاول مرة أخرى."; show("error");
-  }
-}
+const fallbackCategories = [
+ {id:"needs",ar:"احتياجات",en:"Needs",emoji:"🧺"},
+ {id:"body",ar:"الجسم",en:"Body",emoji:"🧍"},
+ {id:"feelings",ar:"مشاعر",en:"Feelings",emoji:"❤️"},
+ {id:"people",ar:"أشخاص",en:"People",emoji:"👥"},
+ {id:"activities",ar:"أنشطة",en:"Activities",emoji:"🏃"},
+ {id:"communication",ar:"تواصل",en:"Communication",emoji:"💬"},
+ {id:"places",ar:"أماكن",en:"Places",emoji:"📍"}
+];
 
-/* ---------- suggestions / clarify ---------- */
-function renderCards(){
-  $("cards").innerHTML = "";
-  S.suggestions.forEach(t => {
-    const b = document.createElement("button");
-    b.className = "card"; b.textContent = t;
-    b.onclick = () => approve(t);
-    $("cards").appendChild(b);
-  });
-}
-function renderClarify(opts){
-  $("clarifyBtns").innerHTML = "";
-  opts.forEach(o => {
-    const b = document.createElement("button");
-    b.className = "big"; b.style.borderColor = "var(--primary)"; b.textContent = o.label;
-    b.onclick = () => { S.context = o.context; callSuggest(); };
-    $("clarifyBtns").appendChild(b);
-  });
-}
+const fallbackSymbols = [
+ ["water","💧","ماء","Water","needs"],
+ ["food","🍽️","طعام","Food","needs"],
+ ["bathroom","🚻","حمّام","Bathroom","needs"],
+ ["medicine","💊","دواء","Medicine","needs"],
+ ["sleep","🛏️","نوم","Sleep","needs"],
+ ["help","🆘","مساعدة","Help","needs"],
 
-/* ---------- approve + speak (speech ONLY from the Speak click) ---------- */
-function approve(text){
-  S.approvedText = text; $("approvedText").value = text;
-  checkVoice(); show("approved");
-}
-let arVoice = null;
-function pickVoice(){
-  const v = speechSynthesis.getVoices();
-  arVoice = v.find(x => x.lang === "ar-SA") || v.find(x => x.lang && x.lang.toLowerCase().startsWith("ar")) || null;
-  return arVoice;
-}
-function checkVoice(){ $("voiceNotice").hidden = !!pickVoice() || speechSynthesis.getVoices().length === 0; }
-if ("speechSynthesis" in window) speechSynthesis.onvoiceschanged = checkVoice;
+ ["head","🤕","رأس","Head","body"],
+ ["chest","❤️","صدر","Chest","body"],
+ ["stomach","🤢","معدة","Stomach","body"],
+ ["hand","✋","يد","Hand","body"],
+ ["leg","🦵","ساق","Leg","body"],
+ ["eye","👁️","عين","Eye","body"],
+ ["mouth","👄","فم","Mouth","body"],
+ ["back","🧍","ظهر","Back","body"],
 
-$("btnSpeak").onclick = () => {
-  const text = $("approvedText").value.trim();
-  if (!text) return;
-  if (!("speechSynthesis" in window)) { say("الجهاز لا يدعم النطق"); return; }
-  speechSynthesis.cancel();
-  const u = new SpeechSynthesisUtterance(text);
-  u.lang = "ar-SA"; u.rate = 0.9;
-  const v = pickVoice(); if (v) u.voice = v;
-  speechSynthesis.speak(u);
+ ["pain","😣","ألم","Pain","feelings"],
+ ["tired","😴","تعب","Tired","feelings"],
+ ["cold","🥶","برد","Cold","feelings"],
+ ["hot","🥵","حرّ","Hot","feelings"],
+ ["sad","😢","حزين","Sad","feelings"],
+ ["happy","😊","سعيد","Happy","feelings"],
+ ["scared","😟","خائف","Scared","feelings"],
+
+ ["family","👨‍👩‍👧","عائلة","Family","people"],
+ ["doctor","🧑‍⚕️","طبيب","Doctor","people"],
+ ["son","👦","ابني","Son","people"],
+ ["daughter","👧","ابنتي","Daughter","people"],
+ ["spouse","💑","زوج / زوجة","Spouse","people"],
+ ["friend","🧑‍🤝‍🧑","صديق","Friend","people"],
+ ["nurse","👩‍⚕️","ممرضة","Nurse","people"],
+
+ ["walk","🚶","مشي","Walk","activities"],
+ ["sit","🪑","جلوس","Sit","activities"],
+ ["stand","🧍","وقوف","Stand","activities"],
+ ["go","➡️","ذهاب","Go","activities"],
+ ["stop","🛑","توقف","Stop","activities"],
+
+ ["home","🏠","منزل","Home","places"],
+ ["hospital","🏥","مستشفى","Hospital","places"]
+].map(x=>({
+ id:x[0],
+ emoji:x[1],
+ ar:x[2],
+ en:x[3],
+ cat:x[4]
+}));
+
+
+let categories = fallbackCategories.slice();
+let symbols = fallbackSymbols.slice();
+
+const state = {
+ selected:[],
+ category:"needs",
+ currentSuggestions:[],
+ phraseMode:"favorites",
+ exercise:null,
+ question:0,
+ exerciseSet:[],
+ answered:false
 };
 
-/* ---------- buttons ---------- */
-$("btnSuggest").onclick = () => { S.context = ""; callSuggest(); };
-$("btnClear").onclick = clearAll;
-$("btnNone").onclick = () => show("input");
-$("btnClarifyBack").onclick = () => { S.context = ""; show("input"); };
-$("btnBackSug").onclick = () => show("suggest");
-$("btnNew").onclick = () => { clearAll(); show("input"); };
-$("btnRetry").onclick = callSuggest;
-$("btnErrBack").onclick = () => show("input");
 
-/* ---------- mock mode (offline backup for demo) ---------- */
-async function mockApi(b){
-  await new Promise(r => setTimeout(r, 800));
-  const k = b.symbols.slice().sort().join("+");
-  if (b.context === "pain") return { status: "ok", suggestions: ["أشعر بألم في رأسي", "رأسي يؤلمني، أحتاج دواء", "أريد أن أرى الطبيب"] };
-  if (b.context === "help") return { status: "ok", suggestions: ["أحتاج مساعدة من فضلك", "هل يمكنك مساعدتي؟"] };
-  if (k === "please+water") return { status: "ok", suggestions: ["أريد كوب ماء من فضلك", "هل يمكنني الحصول على ماء؟", "أنا عطشان، ماء من فضلك"] };
-  if (k === "head+pain") return { status: "ok", suggestions: ["أشعر بألم في رأسي", "رأسي يؤلمني كثيرًا", "عندي صداع، أحتاج دواء"] };
-  return { status: "unclear", options: [{ label: "أشعر بألم", context: "pain" }, { label: "أحتاج مساعدة", context: "help" }] };
+function getStored(key,fallback=[]){
+ try{
+  return JSON.parse(localStorage.getItem(key)||"null") ?? fallback;
+ }catch{
+  return fallback;
+ }
 }
 
-$("modeTag").textContent = MOCK ? "وضع تجريبي" : "";
-loadSymbols().catch(() => { $("grid").innerHTML = '<div class="notice">تعذّر تحميل symbols.json. افتح الصفحة عبر Live Server.</div>'; });
+function store(key,value){
+ try{
+  localStorage.setItem(key,JSON.stringify(value));
+ }catch(e){
+  console.warn("Could not save local data",e);
+ }
+}
+
+function showError(message){
+ $("error").textContent=message;
+}
+
+function clearError(){
+ $("error").textContent="";
+}
+
+
+/* =====================================
+   DASHBOARD NAVIGATION
+===================================== */
+
+function setPage(name){
+
+ document.querySelectorAll(".page").forEach(p=>{
+  p.classList.toggle("active",p.id==="page-"+name);
+ });
+
+ document.querySelectorAll("[data-page]").forEach(b=>{
+  b.classList.toggle("active",b.dataset.page===name);
+ });
+
+ if(name==="progress") renderProgress();
+ if(name==="vocabulary") renderCustomWords();
+ if(name==="home") renderHome();
+}
+
+document.querySelectorAll("[data-page]").forEach(b=>{
+ b.addEventListener("click",()=>setPage(b.dataset.page));
+});
+
+document.querySelectorAll("[data-go]").forEach(b=>{
+ b.addEventListener("click",()=>setPage(b.dataset.go));
+});
+
+
+/* =====================================
+   LOAD SYMBOLS.JSON
+===================================== */
+
+function normalizeSymbols(data){
+
+ let rawSymbols=Array.isArray(data)
+  ? data
+  : (data.symbols||data.items||[]);
+
+ let rawCats=Array.isArray(data.categories)
+  ? data.categories
+  : fallbackCategories;
+
+ const mapped=rawSymbols.map(s=>({
+  id:s.id||s.key,
+  emoji:s.emoji||s.icon||"🔹",
+  ar:s.ar||s.arabic||s.label_ar||s.label||"",
+  en:s.en||s.english||s.label_en||s.id||"",
+  cat:s.cat||s.category||s.category_id||"needs"
+ })).filter(s=>s.id);
+
+ const cats=rawCats.map(c=>
+  typeof c==="string"
+   ? {id:c,ar:c,en:c,emoji:"📁"}
+   : {
+      id:c.id||c.key,
+      ar:c.ar||c.label_ar||c.name_ar||c.name||c.id,
+      en:c.en||c.label_en||c.name_en||c.id,
+      emoji:c.emoji||c.icon||"📁"
+     }
+ ).filter(c=>c.id);
+
+ return {
+  symbols:mapped,
+  categories:cats
+ };
+}
+
+
+async function loadSymbolLibrary(){
+
+ try{
+
+  const response=await fetch("./symbols.json",{cache:"no-store"});
+
+  if(!response.ok){
+   throw new Error("symbols.json returned "+response.status);
+  }
+
+  const data=await response.json();
+  const normalized=normalizeSymbols(data);
+
+  if(!normalized.symbols.length){
+   throw new Error("No symbols found in symbols.json");
+  }
+
+  symbols=normalized.symbols;
+
+  categories=normalized.categories.length
+   ? normalized.categories
+   : fallbackCategories;
+
+  if(!categories.some(c=>c.id===state.category)){
+   state.category=categories[0]?.id||"needs";
+  }
+
+  $("symbolLoadStatus").textContent=
+   `Loaded ${symbols.length} symbols from symbols.json.`;
+
+ }catch(error){
+
+  $("symbolLoadStatus").textContent=
+   `Using built-in symbols (${symbols.length}). Could not load symbols.json. Check that it is in the same web folder.`;
+
+  console.warn(error);
+ }
+
+ renderTabs();
+ renderSymbols();
+ renderTray();
+}
+
+
+/* =====================================
+   SYMBOL DISPLAY
+===================================== */
+
+function renderTabs(){
+
+ const host=$("categoryTabs");
+ host.innerHTML="";
+
+ categories.forEach(c=>{
+
+  const b=document.createElement("button");
+
+  b.className="tab"+(
+   state.category===c.id?" active":""
+  );
+
+  b.textContent=`${c.emoji} ${c.ar} | ${c.en}`;
+
+  b.onclick=()=>{
+   state.category=c.id;
+   renderTabs();
+   renderSymbols();
+  };
+
+  host.appendChild(b);
+ });
+}
+
+
+function renderSymbols(){
+
+ const grid=$("symbolGrid");
+ grid.innerHTML="";
+
+ const query=$("symbolSearch").value.trim().toLowerCase();
+
+ const filtered=symbols.filter(s=>
+  query
+   ? `${s.id} ${s.ar} ${s.en}`.toLowerCase().includes(query)
+   : s.cat===state.category
+ );
+
+ if(!filtered.length){
+  grid.innerHTML='<p class="small">No matching symbols found.</p>';
+  return;
+ }
+
+ filtered.forEach(s=>{
+
+  const b=document.createElement("button");
+
+  const selected=state.selected.includes(s.id);
+
+  b.className="symbol"+(selected?" selected":"");
+  b.setAttribute("aria-pressed",String(selected));
+
+  const e=document.createElement("span");
+  e.className="emoji";
+  e.textContent=s.emoji;
+
+  const a=document.createElement("span");
+  a.className="arabic";
+  a.textContent=s.ar;
+
+  const en=document.createElement("span");
+  en.className="english";
+  en.textContent=s.en;
+
+  b.append(e,a,en);
+
+  b.onclick=()=>toggleSymbol(s.id);
+
+  grid.appendChild(b);
+ });
+}
+
+$("symbolSearch").addEventListener("input",renderSymbols);
+
+
+function toggleSymbol(id){
+
+ if(state.selected.includes(id)){
+
+  state.selected=state.selected.filter(x=>x!==id);
+
+ }else{
+
+  if(state.selected.length>=MAX_SELECTED){
+   showError("You can select up to 6 symbols.");
+   return;
+  }
+
+  state.selected.push(id);
+ }
+
+ clearError();
+ renderSymbols();
+ renderTray();
+}
+
+
+function renderTray(){
+
+ const tray=$("selectedTray");
+ tray.innerHTML="";
+
+ state.selected.forEach(id=>{
+
+  const s=symbols.find(x=>x.id===id);
+
+  if(!s)return;
+
+  const chip=document.createElement("div");
+  chip.className="chip";
+
+  const label=document.createElement("span");
+  label.textContent=`${s.emoji} ${s.ar} (${s.en})`;
+
+  const remove=document.createElement("button");
+  remove.textContent="×";
+  remove.setAttribute("aria-label","Remove "+s.en);
+
+  remove.onclick=()=>toggleSymbol(id);
+
+  chip.append(label,remove);
+  tray.appendChild(chip);
+ });
+
+ if(!state.selected.length){
+  tray.innerHTML='<span class="small">No symbols selected yet.</span>';
+ }
+
+ $("selectionCount").textContent=
+  `${state.selected.length} / ${MAX_SELECTED} selected`;
+}
+
+
+$("clearSelection").onclick=()=>{
+ state.selected=[];
+ renderSymbols();
+ renderTray();
+};
+
+
+document.querySelectorAll("[data-quick]").forEach(b=>{
+ b.onclick=()=>{
+  setPage("communicate");
+  toggleSymbol(b.dataset.quick);
+ };
+});
+
+
+/* =====================================
+   BACKEND / MOCK API
+===================================== */
+
+function mockApi(body){
+
+ const ids=body.symbols||[];
+
+ if(ids.includes("medicine")&&ids.includes("water")){
+
+  return {
+   status:"ok",
+   suggestions:[
+    "أحتاج إلى دوائي مع الماء من فضلك.",
+    "من فضلك، أحضر لي الدواء وكوبًا من الماء.",
+    "أريد تناول الدواء وشرب الماء."
+   ]
+  };
+ }
+
+ if(ids.includes("pain")&&ids.includes("medicine")){
+
+  return {
+   status:"ok",
+   suggestions:[
+    "أشعر بالألم وأحتاج إلى دواء.",
+    "من فضلك، أحضر لي الدواء.",
+    "أحتاج إلى مساعدة لتخفيف الألم."
+   ]
+  };
+ }
+
+ if(ids.includes("head")&&ids.includes("pain")){
+
+  return {
+   status:"ok",
+   suggestions:[
+    "أشعر بألم في رأسي.",
+    "رأسي يؤلمني وأحتاج إلى المساعدة.",
+    "أحتاج إلى طبيب بسبب ألم رأسي."
+   ]
+  };
+ }
+
+ if(ids.includes("water")){
+
+  return {
+   status:"ok",
+   suggestions:[
+    "أريد شرب الماء من فضلك.",
+    "أنا عطشان وأحتاج إلى الماء.",
+    "هل يمكنك إحضار كوب من الماء؟"
+   ]
+  };
+ }
+
+ if(ids.includes("medicine")){
+
+  return {
+   status:"ok",
+   suggestions:[
+    "أحتاج إلى دوائي من فضلك.",
+    "من فضلك، أحضر لي الدواء.",
+    "حان وقت تناول الدواء."
+   ]
+  };
+ }
+
+ if(ids.includes("help")){
+
+  return {
+   status:"ok",
+   suggestions:[
+    "من فضلك، أحتاج إلى المساعدة.",
+    "هل يمكنك مساعدتي؟",
+    "أحتاج إلى شخص بجانبي."
+   ]
+  };
+ }
+
+ if(ids.includes("food")){
+
+  return {
+   status:"ok",
+   suggestions:[
+    "أريد تناول الطعام.",
+    "أنا جائع.",
+    "من فضلك، أحضر لي شيئًا للأكل."
+   ]
+  };
+ }
+
+ return {
+  status:"unclear",
+  options:[
+   {label:"أحتاج إلى مساعدة",context:"help"},
+   {label:"أشعر بالألم",context:"pain"},
+   {label:"أريد شيئًا آخر",context:"other"}
+  ]
+ };
+}
+
+
+async function callApi(body){
+
+ if(MOCK){
+  await new Promise(r=>setTimeout(r,350));
+  return mockApi(body);
+ }
+
+ const controller=new AbortController();
+
+ const timer=setTimeout(()=>{
+  controller.abort();
+ },25000);
+
+ try{
+
+  const response=await fetch(
+   API_URL.replace(/\/+$/,"")+"/suggest",
+   {
+    method:"POST",
+
+    headers:{
+     "Content-Type":"application/json",
+     "ngrok-skip-browser-warning":"true"
+    },
+
+    body:JSON.stringify(body),
+
+    signal:controller.signal
+   }
+  );
+
+  if(!response.ok){
+   throw new Error("HTTP "+response.status);
+  }
+
+  return await response.json();
+
+ }finally{
+
+  clearTimeout(timer);
+
+ }
+}
+
+
+/* =====================================
+   SUGGESTIONS
+===================================== */
+
+function hidePanels(){
+
+ [
+  "clarifyPanel",
+  "resultsPanel",
+  "approvedPanel"
+ ].forEach(id=>{
+  $(id).classList.add("hidden");
+ });
+}
+
+
+async function requestSuggestions(context=""){
+
+ clearError();
+
+ const typedText=$("userText").value.trim();
+
+ if(!state.selected.length&&!typedText){
+  showError("Please select a symbol or write something first.");
+  return;
+ }
+
+ $("status").textContent=MOCK
+  ?"Using local demo examples…"
+  :"Connecting to AI backend…";
+
+ $("suggestButton").disabled=true;
+ $("suggestButton").textContent="Please wait…";
+
+ hidePanels();
+
+ const body={
+  symbols:state.selected,
+  text:typedText,
+  context:context,
+  profile:{
+   politeness:"polite"
+  }
+ };
+
+ try{
+
+  const result=await callApi(body);
+
+  $("status").textContent="";
+
+  if(result.status==="unclear"){
+   renderClarification(result.options||[]);
+   return;
+  }
+
+  const suggestions=result.suggestions||[];
+
+  if(!suggestions.length){
+   throw new Error("The server returned no suggestions.");
+  }
+
+  renderSuggestions(suggestions);
+
+ }catch(error){
+
+  $("status").textContent="";
+
+  showError(
+   error.name==="AbortError"
+    ?"The request timed out. Try again."
+    :`Could not connect to backend (${error.message}). Check the URL and backend status.`
+  );
+
+  console.error(error);
+
+ }finally{
+
+  $("suggestButton").disabled=false;
+
+  $("suggestButton").textContent=
+   "✨ Suggest a sentence | اقترح جملة";
+
+ }
+}
+
+
+$("suggestButton").onclick=()=>requestSuggestions();
+
+
+$("connectionMode").textContent=MOCK
+ ? "Demo mode is ON (?mock=1). Responses are local examples, not backend AI."
+ : "Backend mode is selected. Suggestions are requested from the configured API URL.";
+
+
+function renderClarification(options){
+
+ hidePanels();
+
+ $("clarifyPanel").classList.remove("hidden");
+
+ const host=$("clarifyOptions");
+ host.innerHTML="";
+
+ if(!options.length){
+  options=[
+   {label:"I need help",context:"help"},
+   {label:"I am in pain",context:"pain"}
+  ];
+ }
+
+ options.forEach(o=>{
+
+  const b=document.createElement("button");
+
+  b.className="secondary";
+  b.style.cssText="width:100%;margin:6px 0;min-height:60px";
+
+  b.textContent=o.label||o.context||"Choose";
+
+  b.onclick=()=>{
+   requestSuggestions(o.context||o.label);
+  };
+
+  host.appendChild(b);
+ });
+}
+
+
+$("backFromClarify").onclick=()=>{
+ $("clarifyPanel").classList.add("hidden");
+};
+
+
+function renderSuggestions(items){
+
+ state.currentSuggestions=items;
+
+ hidePanels();
+
+ $("resultsPanel").classList.remove("hidden");
+
+ const host=$("suggestions");
+ host.innerHTML="";
+
+ items.forEach(item=>{
+
+  const text=typeof item==="string"
+   ? item
+   : item.text||item.message||"";
+
+  if(!text)return;
+
+  const card=document.createElement("div");
+  card.className="suggestion";
+
+  const p=document.createElement("p");
+  p.dir="auto";
+  p.textContent=text;
+
+  const actions=document.createElement("div");
+  actions.className="actions";
+
+  const approve=document.createElement("button");
+  approve.className="secondary success";
+  approve.textContent="✓ Approve";
+
+  approve.onclick=()=>{
+   approveMessage(text);
+  };
+
+  const edit=document.createElement("button");
+  edit.className="secondary";
+  edit.textContent="✏️ Edit";
+
+  edit.onclick=()=>{
+   approveMessage(text);
+   $("approvedText").focus();
+  };
+
+  actions.append(approve,edit);
+
+  card.append(p,actions);
+
+  host.appendChild(card);
+
+ });
+
+ if(!host.children.length){
+  showError("No usable suggestions were returned.");
+ }
+}
+
+
+function approveMessage(text){
+
+ state.approved=text;
+
+ $("approvedText").value=text;
+
+ hidePanels();
+
+ $("approvedPanel").classList.remove("hidden");
+
+ let recent=getStored("aphasiabridge_recent");
+
+ recent=[
+  text,
+  ...recent.filter(x=>x!==text)
+ ].slice(0,10);
+
+ store("aphasiabridge_recent",recent);
+
+ renderPhrasebook();
+}
+
+
+$("backToResults").onclick=()=>{
+ $("approvedPanel").classList.add("hidden");
+ $("resultsPanel").classList.remove("hidden");
+};
+
+
+$("saveFavorite").onclick=()=>{
+
+ const text=$("approvedText").value.trim();
+
+ if(!text)return;
+
+ let f=getStored("aphasiabridge_favorites");
+
+ if(!f.includes(text)){
+  f.unshift(text);
+ }
+
+ store("aphasiabridge_favorites",f);
+
+ renderPhrasebook();
+
+ $("saveFavorite").textContent="⭐ Saved!";
+};
+
+
+/* =====================================
+   PHRASEBOOK
+===================================== */
+
+$("favoritesTab").onclick=()=>{
+
+ state.phraseMode="favorites";
+
+ $("favoritesTab").classList.add("active");
+ $("recentTab").classList.remove("active");
+
+ renderPhrasebook();
+};
+
+
+$("recentTab").onclick=()=>{
+
+ state.phraseMode="recent";
+
+ $("recentTab").classList.add("active");
+ $("favoritesTab").classList.remove("active");
+
+ renderPhrasebook();
+};
+
+
+function renderPhrasebook(){
+
+ const host=$("phraseList");
+
+ host.innerHTML="";
+
+ const key=state.phraseMode==="favorites"
+  ?"aphasiabridge_favorites"
+  :"aphasiabridge_recent";
+
+ const items=getStored(key);
+
+ if(!items.length){
+  host.innerHTML='<p class="small">No saved phrases yet.</p>';
+  return;
+ }
+
+ items.forEach(text=>{
+
+  const row=document.createElement("div");
+  row.className="phrase-item";
+
+  const span=document.createElement("span");
+  span.textContent=text;
+  span.dir="auto";
+
+  const use=document.createElement("button");
+  use.className="secondary";
+  use.textContent="Use";
+
+  use.onclick=()=>{
+   setPage("communicate");
+   approveMessage(text);
+  };
+
+  row.append(span,use);
+
+  if(state.phraseMode==="favorites"){
+
+   const del=document.createElement("button");
+   del.className="secondary danger";
+   del.textContent="×";
+
+   del.onclick=()=>{
+    store(key,items.filter(x=>x!==text));
+    renderPhrasebook();
+   };
+
+   row.append(del);
+  }
+
+  host.append(row);
+
+ });
+}
+
+
+/* =====================================
+   TEXT TO SPEECH
+===================================== */
+
+let availableVoices=[];
+
+
+function loadVoices(){
+
+ if(!("speechSynthesis" in window))return;
+
+ availableVoices=speechSynthesis.getVoices();
+
+ const select=$("voiceSelect");
+ const lang=$("voiceLanguage").value;
+
+ select.innerHTML='<option value="">Default voice</option>';
+
+ availableVoices
+  .filter(v=>v.lang.toLowerCase().startsWith(lang.slice(0,2).toLowerCase()))
+  .forEach(v=>{
+
+   const o=document.createElement("option");
+
+   o.value=v.name;
+   o.textContent=`${v.name} (${v.lang})`;
+
+   select.append(o);
+
+  });
+}
+
+
+if("speechSynthesis" in window){
+
+ loadVoices();
+
+ speechSynthesis.onvoiceschanged=loadVoices;
+
+}
+
+
+$("voiceLanguage").onchange=loadVoices;
+
+
+function speakText(text){
+
+ const message=text.trim();
+
+ if(!message){
+  alert("There is no message to speak.");
+  return;
+ }
+
+ if(!("speechSynthesis" in window)){
+  alert("Speech is not supported in this browser.");
+  return;
+ }
+
+ speechSynthesis.cancel();
+
+ const utterance=new SpeechSynthesisUtterance(message);
+
+ utterance.lang=$("voiceLanguage").value;
+ utterance.rate=.9;
+
+ const voice=availableVoices.find(
+  v=>v.name===$("voiceSelect").value
+ );
+
+ if(voice){
+  utterance.voice=voice;
+  utterance.lang=voice.lang;
+ }
+
+ speechSynthesis.speak(utterance);
+}
+
+
+$("speakButton").onclick=()=>{
+ speakText($("approvedText").value);
+};
+
+
+/* =====================================
+   EMERGENCY COMMUNICATION
+===================================== */
+
+$("openEmergency").onclick=()=>{
+ $("emergencyPanel").classList.remove("hidden");
+};
+
+
+$("closeEmergency").onclick=()=>{
+
+ $("emergencyPanel").classList.add("hidden");
+
+ if("speechSynthesis" in window){
+  speechSynthesis.cancel();
+ }
+
+};
+
+
+document.querySelectorAll("[data-emergency]").forEach(b=>{
+
+ b.onclick=()=>{
+  $("emergencyText").value=b.dataset.emergency;
+ };
+
+});
+
+
+$("emergencySpeak").onclick=()=>{
+ speakText($("emergencyText").value);
+};
+
+
+/* =====================================
+   PERSONAL VOCABULARY
+===================================== */
+
+function renderCustomWords(){
+
+ const host=$("customWordList");
+
+ host.innerHTML="";
+
+ const words=getStored("aphasiabridge_custom_words");
+
+ if(!words.length){
+  host.innerHTML='<p class="small">No personal words added yet.</p>';
+  return;
+ }
+
+ words.forEach((w,i)=>{
+
+  const row=document.createElement("div");
+  row.className="phrase-item";
+
+  const label=document.createElement("span");
+
+  label.textContent=`${w.emoji||"🔹"} ${w.text}`;
+  label.dir="auto";
+
+  const use=document.createElement("button");
+  use.className="secondary";
+  use.textContent="Use";
+
+  use.onclick=()=>{
+   setPage("communicate");
+   $("userText").value=w.text;
+  };
+
+  const say=document.createElement("button");
+  say.className="secondary";
+  say.textContent="🔊";
+
+  say.onclick=()=>{
+   speakText(w.text);
+  };
+
+  const del=document.createElement("button");
+  del.className="secondary danger";
+  del.textContent="×";
+
+  del.onclick=()=>{
+
+   const all=getStored("aphasiabridge_custom_words");
+
+   all.splice(i,1);
+
+   store("aphasiabridge_custom_words",all);
+
+   renderCustomWords();
+  };
+
+  row.append(label,use,say,del);
+
+  host.append(row);
+
+ });
+}
+
+
+$("addWord").onclick=()=>{
+
+ const text=$("customWord").value.trim();
+ const emoji=$("customEmoji").value.trim();
+
+ if(!text){
+  alert("Enter a word or phrase first.");
+  return;
+ }
+
+ const words=getStored("aphasiabridge_custom_words");
+
+ words.unshift({text,emoji});
+
+ store("aphasiabridge_custom_words",words.slice(0,100));
+
+ $("customWord").value="";
+ $("customEmoji").value="";
+
+ renderCustomWords();
+};
+
+
+/* =====================================
+   THERAPY EXERCISES
+===================================== */
+
+const exercises={
+
+ naming:[
+
+  {
+   prompt:"🍎",
+   question:"What is this?",
+   answers:["Apple","Chair","Water","Book"],
+   correct:"Apple"
+  },
+
+  {
+   prompt:"🚗",
+   question:"What is this?",
+   answers:["House","Car","Cup","Shoe"],
+   correct:"Car"
+  },
+
+  {
+   prompt:"🐱",
+   question:"What is this?",
+   answers:["Cat","Tree","Phone","Bread"],
+   correct:"Cat"
+  },
+
+  {
+   prompt:"⚽",
+   question:"What is this?",
+   answers:["Ball","Bed","Key","Fish"],
+   correct:"Ball"
+  },
+
+  {
+   prompt:"📚",
+   question:"What is this?",
+   answers:["Book","Sun","Door","Milk"],
+   correct:"Book"
+  }
+
+ ],
+
+ matching:[
+
+  {
+   prompt:"Match the word to the correct symbol: WATER",
+   answers:["💧 Water","🍞 Bread","🛏️ Bed","🚗 Car"],
+   correct:"💧 Water"
+  },
+
+  {
+   prompt:"Match the word to the correct symbol: HOME",
+   answers:["🏥 Hospital","🏠 Home","🚿 Shower","🎵 Music"],
+   correct:"🏠 Home"
+  },
+
+  {
+   prompt:"Match the word to the correct symbol: DOCTOR",
+   answers:["🧑‍⚕️ Doctor","👟 Shoe","🍎 Apple","📞 Phone"],
+   correct:"🧑‍⚕️ Doctor"
+  },
+
+  {
+   prompt:"Match the word to the correct symbol: FOOD",
+   answers:["💧 Water","🍽️ Food","🪑 Chair","🌳 Tree"],
+   correct:"🍽️ Food"
+  }
+
+ ],
+
+ completion:[
+
+  {
+   prompt:"I drink ____ when I am thirsty.",
+   answers:["water","chair","shoe","book"],
+   correct:"water"
+  },
+
+  {
+   prompt:"I sleep in a ____.",
+   answers:["bed","cup","carrot","phone"],
+   correct:"bed"
+  },
+
+  {
+   prompt:"A ____ helps sick people.",
+   answers:["doctor","window","ball","spoon"],
+   correct:"doctor"
+  },
+
+  {
+   prompt:"I use my ____ to see.",
+   answers:["eyes","feet","ears","hands"],
+   correct:"eyes"
+  }
+
+ ]
+
+};
+
+
+function startExercise(type){
+
+ state.exercise=type;
+ state.question=0;
+ state.answered=false;
+
+ if(type==="personal"){
+
+  const custom=getStored("aphasiabridge_custom_words");
+
+  const fav=getStored("aphasiabridge_favorites");
+
+  const terms=[
+   ...custom.map(w=>w.text),
+   ...fav
+  ].filter(Boolean);
+
+  if(!terms.length){
+
+   $("exerciseFeedback").classList.remove("hidden");
+
+   $("exerciseFeedback").textContent=
+    "Add a few personal words or save favourite phrases first. Then personalized practice can use them.";
+
+   return;
+  }
+
+  state.exerciseSet=terms.slice(0,8).map(t=>({
+
+   prompt:"Remember and read this word or phrase:",
+
+   question:t,
+
+   answers:[
+    "Practised",
+    "Need more practice"
+   ],
+
+   correct:"Practised"
+
+  }));
+
+ }else{
+
+  state.exerciseSet=exercises[type].slice();
+
+ }
+
+ $("exerciseTitle").textContent=({
+
+  naming:"Picture naming",
+  matching:"Word matching",
+  completion:"Sentence completion",
+  personal:"Personalized practice"
+
+ })[type];
+
+ $("exercisePanel").classList.remove("hidden");
+
+ $("exerciseFeedback").classList.add("hidden");
+
+ $("nextExercise").classList.add("hidden");
+
+ renderExerciseQuestion();
+
+ $("exercisePanel").scrollIntoView({
+  behavior:"smooth",
+  block:"start"
+ });
+
+}
+
+
+document.querySelectorAll("[data-exercise]").forEach(b=>{
+
+ b.onclick=()=>{
+  startExercise(b.dataset.exercise);
+ };
+
+});
+
+
+$("closeExercise").onclick=()=>{
+
+ $("exercisePanel").classList.add("hidden");
+
+ state.exercise=null;
+
+};
+
+
+function renderExerciseQuestion(){
+
+ const item=state.exerciseSet[state.question];
+
+ if(!item){
+  finishExercise();
+  return;
+ }
+
+ state.answered=false;
+
+ $("exerciseFeedback").classList.add("hidden");
+
+ $("nextExercise").classList.add("hidden");
+
+ const host=$("exerciseContent");
+
+ host.innerHTML="";
+
+ const count=document.createElement("p");
+
+ count.className="small";
+
+ count.textContent=
+  `Question ${state.question+1} of ${state.exerciseSet.length}`;
+
+ const prompt=document.createElement("div");
+
+ prompt.className="exercise-card";
+
+ const visual=document.createElement("div");
+
+ visual.style.cssText=
+  "font-size:64px;text-align:center";
+
+ visual.textContent=item.prompt;
+
+ const q=document.createElement("h3");
+
+ q.style.textAlign="center";
+
+ q.textContent=item.question;
+
+ prompt.append(visual,q);
+
+ host.append(count,prompt);
+
+ const opts=document.createElement("div");
+
+ opts.className="answer-options";
+
+ item.answers.forEach(answer=>{
+
+  const b=document.createElement("button");
+
+  b.className="secondary";
+
+  b.textContent=answer;
+
+  b.onclick=()=>{
+   answerExercise(answer,item.correct);
+  };
+
+  opts.append(b);
+
+ });
+
+ host.append(opts);
+
+}
+
+
+function answerExercise(answer,correct){
+
+ if(state.answered)return;
+
+ state.answered=true;
+
+ const isCorrect=answer===correct;
+
+ const metrics=getStored(
+  "aphasiabridge_progress",
+  {
+   attempts:0,
+   correct:0,
+   history:[]
+  }
+ );
+
+ metrics.attempts++;
+
+ if(isCorrect){
+  metrics.correct++;
+ }
+
+ metrics.history.unshift({
+
+  exercise:state.exercise,
+
+  correct:isCorrect,
+
+  at:new Date().toLocaleString()
+
+ });
+
+ metrics.history=metrics.history.slice(0,30);
+
+ store("aphasiabridge_progress",metrics);
+
+ $("exerciseFeedback").classList.remove("hidden");
+
+ $("exerciseFeedback").textContent=isCorrect
+  ?"✓ Correct. Well done!"
+  :`Not quite. The correct answer is: ${correct}`;
+
+ $("nextExercise").classList.remove("hidden");
+
+ $("nextExercise").textContent=
+  state.question===state.exerciseSet.length-1
+   ?"Finish"
+   :"Next question";
+
+ renderHome();
+ renderProgress();
+
+}
+
+
+$("nextExercise").onclick=()=>{
+
+ state.question++;
+
+ if(state.question>=state.exerciseSet.length){
+
+  $("exercisePanel").classList.add("hidden");
+
+  state.exercise=null;
+
+  renderProgress();
+
+ }else{
+
+  renderExerciseQuestion();
+
+ }
+
+};
+
+
+function finishExercise(){
+
+ $("exercisePanel").classList.add("hidden");
+
+ state.exercise=null;
+
+ renderProgress();
+
+}
+
+
+/* =====================================
+   PROGRESS TRACKING
+===================================== */
+
+function renderProgress(){
+
+ const m=getStored(
+  "aphasiabridge_progress",
+  {
+   attempts:0,
+   correct:0,
+   history:[]
+  }
+ );
+
+ const rate=m.attempts
+  ?Math.round(m.correct/m.attempts*100)
+  :0;
+
+ $("totalAttempts").textContent=m.attempts;
+ $("totalCorrect").textContent=m.correct;
+ $("totalRate").textContent=rate+"%";
+
+ const host=$("progressHistory");
+
+ host.innerHTML="";
+
+ if(!m.history.length){
+
+  host.innerHTML=
+   '<p class="small">No practice completed yet.</p>';
+
+ }
+
+ m.history.slice(0,10).forEach(h=>{
+
+  const row=document.createElement("div");
+
+  row.className="phrase-item";
+
+  const s=document.createElement("span");
+
+  s.textContent=
+   `${h.exercise} — ${h.correct?"Correct":"Needs practice"} · ${h.at}`;
+
+  row.append(s);
+
+  host.append(row);
+
+ });
+
+}
+
+
+function renderHome(){
+
+ const m=getStored(
+  "aphasiabridge_progress",
+  {
+   attempts:0,
+   correct:0,
+   history:[]
+  }
+ );
+
+ const rate=m.attempts
+  ?Math.round(m.correct/m.attempts*100)
+  :0;
+
+ $("homeAttempts").textContent=m.attempts;
+ $("homeCorrect").textContent=m.correct;
+ $("homeRate").textContent=rate+"%";
+
+}
+
+
+$("resetProgress").onclick=()=>{
+
+ if(confirm("Reset all locally stored therapy progress?")){
+
+  store(
+   "aphasiabridge_progress",
+   {
+    attempts:0,
+    correct:0,
+    history:[]
+   }
+  );
+
+  renderProgress();
+  renderHome();
+
+ }
+
+};
+
+
+/* =====================================
+   INITIALIZE APPLICATION
+===================================== */
+
+loadSymbolLibrary();
+
+renderPhrasebook();
+
+renderCustomWords();
+
+renderProgress();
+
+renderHome();
+
+loadVoices();
+
 </script>
+
 </body>
 </html>
